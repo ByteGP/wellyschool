@@ -63,6 +63,17 @@
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=3600"
 
+# Cut-over: Sunday School now lives inside the church website, at
+# https://wellingtoncoc.com/members/sunday-school/. Every address here goes to
+# the same page there, so links in reminder emails already sent keep working.
+# 302 (not 301) so browsers do not remember it while this site can still be
+# brought back.
+[[redirects]]
+  from = "/*"
+  to = "https://wellingtoncoc.com/members/sunday-school/:splat"
+  status = 302
+  force = true
+
 [dev]
   command = "npm run dev"
   targetPort = 4321
